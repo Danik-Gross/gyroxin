@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Quantum Equalizer Offline</title>
+    
+    <script src="p5.min.js"></script>
+    <script src="p5.sound.min.js"></script>
+    
+    <style>
+        /* Убираем все системные отступы и прокрутку */
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background-color: #000;
+            width: 100vw;
+            height: 100vh;
+            /* Запрещаем выделение текста и системные жесты */
+            -webkit-user-select: none;
+            user-select: none;
+            touch-action: none;
+        }
+
+        canvas {
+            display: block;
+            /* Убираем синюю рамку при нажатии на старых Android */
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Индикатор для первого касания (нужен для активации звука в Android 5+) */
+        #overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.2);
+            font-family: sans-serif;
+            font-size: 14px;
+            letter-spacing: 3px;
+            pointer-events: none; /* Касание пройдет сквозь текст на канвас */
+            z-index: 10;
+        }
+    </style>
+</head>
+<body scroll="no">
+    <div id="overlay">TAP TO ENLIGHTEN</div>
+    
+    <script src="sketch.js"></script>
+
+    <script>
+        // Дополнительная защита: убираем надпись после первого тапа
+        window.addEventListener('touchstart', function() {
+            var overlay = document.getElementById('overlay');
+            if (overlay) overlay.style.display = 'none';
+        }, { once: true });
+
+        // Блокируем контекстное меню (правый клик/долгое нажатие)
+        window.oncontextmenu = function(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            return false;
+        };
+    </script>
+</body>
+</html>
